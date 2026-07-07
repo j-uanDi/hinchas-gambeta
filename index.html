@@ -266,6 +266,13 @@
           <input type="text" id="nombre" placeholder="Tu nombre" required autocomplete="name">
         </div>
 
+
+        <div class="field">
+          <label>Celular <span class="req">*</span></label>
+          <input type="tel" id="celular" placeholder="3001234567" required autocomplete="tel" pattern="3[0-9]{9}" maxlength="10">
+          <p class="optional-note">Ingresa un número celular colombiano de 10 dígitos.</p>
+        </div>
+
         <div class="field">
           <label>Fecha de cumpleaños <span class="req">*</span></label>
           <input type="date" id="cumpleanos" required>
@@ -304,11 +311,7 @@
   <script>
     const WEBHOOK_URL = 'https://testeo-n8n.e55iil.easypanel.host/webhook/captura-hinchas';
 
-    // Leer celular desde query param ?celular=XXXX
-    const params = new URLSearchParams(window.location.search);
-    const celular = params.get('celular') || '';
-
-    document.getElementById('form').addEventListener('submit', async (e) => {
+        document.getElementById('form').addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const btn = document.getElementById('btn');
@@ -317,9 +320,16 @@
       const errorMsg = document.getElementById('error');
 
       const nombre = document.getElementById('nombre').value.trim();
+      const celular = document.getElementById('celular').value.trim();
       const cumpleanos = document.getElementById('cumpleanos').value;
       const correo = document.getElementById('correo').value.trim();
       const direccion = document.getElementById('direccion').value.trim();
+
+      if (!/^3\d{9}$/.test(celular)) {
+        errorMsg.textContent='Ingresa un número de celular colombiano válido.';
+        errorMsg.style.display='block';
+        return;
+      }
 
       btn.disabled = true;
       btnText.style.display = 'none';
